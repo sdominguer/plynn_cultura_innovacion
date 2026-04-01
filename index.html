@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Cultura de Innovación — PLYNN</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:  #1A3365;
+  --cyan:  #0FBAE3;
+  --white: #ffffff;
+  --yellow:#FFBB00;
+  --bg:    #f0f4fa;
+  --card:  #ffffff;
+  --muted: #61809F;
+  --border:rgba(26,51,101,0.12);
+  --radius:12px;
+  --shadow:0 2px 16px rgba(26,51,101,0.09);
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--navy);
+  padding: 13px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 14px rgba(26,51,101,0.28);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--cyan); }
+
+.header-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: rgba(15,186,227,.13);
+  border: 1px solid rgba(15,186,227,.30);
+  border-radius: 99px;
+  padding: 5px 14px;
+}
+
+/* ── PROGRESS STEPS ── */
+.step-bar {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--border);
+  padding: 0 28px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  cursor: default;
+  transition: all .2s;
+}
+
+.step-item.active {
+  color: var(--navy);
+  border-bottom-color: var(--cyan);
+}
+
+.step-item.done {
+  color: var(--cyan);
+}
+
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.step-item.done .step-num {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: white;
+}
+
+.step-item.done .step-num::after { content: '✓'; }
+.step-item.done .step-num span { display: none; }
+
+/* ── LAYOUT ── */
+#app {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── HERO SECTION ── */
+.hero-card {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(15,186,227,.07);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.hero-card h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.hero-card h1 span { color: var(--cyan); }
+
+.hero-card p {
+  font-size: 14px;
+  color: rgba(255,255,255,.72);
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* ── INFO CARDS ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 580px) { .info-grid { grid-template-columns: 1fr; } }
+
+.info-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.info-card-icon {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.info-card h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.info-card p, .info-card li {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.info-card ul {
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-card ul li::marker { color: var(--cyan); }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight {
+  background: rgba(15,186,227,.07);
+  border: 1.5px solid rgba(15,186,227,.25);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.highlight p {
+  font-size: 13px;
+  color: var(--navy);
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+.highlight p + p { margin-top: 8px; }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.sec-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.sec-subtitle strong { color: var(--navy); }
+
+/* ── CATEGORY BLOCK ── */
+.cat-block {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--navy);
+}
+
+.cat-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cat-header h3 {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.cat-header .cat-count {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(15,186,227,.15);
+  border: 1px solid rgba(15,186,227,.3);
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+
+.actions-list {
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .18s;
+  background: var(--card);
+}
+
+.action-item:hover { border-color: var(--cyan); background: rgba(15,186,227,.04); }
+
+.action-item.selected {
+  border-color: var(--cyan);
+  background: rgba(15,186,227,.07);
+}
+
+.action-checkbox {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: white;
+  transition: all .15s;
+  background: transparent;
+}
+
+.action-item.selected .action-checkbox {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.action-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.action-item.selected .action-label { color: var(--navy); }
+
+/* ── SELECTION COUNTER ── */
+.sel-counter {
+  position: sticky;
+  top: 110px;
+  z-index: 100;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.sel-counter-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sel-counter-text strong { color: var(--navy); }
+
+.sel-counter-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+/* ── PLAN FORMS ── */
+.action-form-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.action-form-header {
+  background: var(--navy);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-form-num {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.action-form-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.35;
+}
+
+.action-form-cat {
+  font-size: 11px;
+  color: var(--cyan);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.form-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.form-input, .form-textarea {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color .15s;
+  width: 100%;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--cyan);
+  background: white;
+}
+
+.form-textarea { resize: vertical; min-height: 80px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+/* ── BUTTONS ── */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all .18s;
+  background: var(--card);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.btn:hover { background: var(--bg); }
+
+.btn-primary {
+  background: var(--cyan);
+  color: white;
+  border-color: var(--cyan);
+}
+
+.btn-primary:hover { opacity: .88; background: var(--cyan); }
+
+.btn-navy {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.btn-navy:hover { opacity: .88; background: var(--navy); }
+
+/* ── WARNING ── */
+.warning {
+  background: rgba(255,187,0,.10);
+  border: 1.5px solid rgba(255,187,0,.35);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9a6f00;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.warning.visible { display: flex; }
+
+/* ══════════════════════════════════════════════════
+   PRINT / PLAN SECTION
+══════════════════════════════════════════════════ */
+.plan-header-card {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-header-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(15,186,227,.08);
+}
+
+.plan-logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.3px;
+  margin-bottom: 16px;
+}
+
+.plan-logo span { color: var(--cyan); }
+
+.plan-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.plan-subtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
+  font-weight: 500;
+}
+
+.plan-company-name {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan-company-name input {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  background: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  outline: none;
+  min-width: 240px;
+}
+
+.plan-company-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+/* Plan action card */
+.plan-action {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+
+.plan-action-header {
+  background: var(--navy);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plan-action-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.plan-action-info h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.plan-action-info p {
+  font-size: 11px;
+  color: var(--cyan);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.plan-action-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.plan-field {
+  padding: 16px 18px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-field:nth-child(2n) { border-right: none; }
+.plan-field:nth-last-child(-n+2) { border-bottom: none; }
+
+.plan-field-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+
+.plan-field-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.plan-field.full {
+  grid-column: 1 / -1;
+  border-right: none;
+}
+
+/* Plan summary row */
+.plan-summary {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+
+.plan-summary-item { text-align: center; }
+
+.plan-summary-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.plan-summary-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-top: 2px;
+}
+
+.plan-footer-note {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  border-top: 1.5px solid var(--border);
+  margin-top: 12px;
+}
+
+.plan-footer-note span { color: var(--cyan); }
+
+/* ── ACCIONES PERSONALIZADAS ── */
+.add-custom-row {
+  display: flex;
+  align-items: stretch;
+  margin: 4px 14px 14px;
+  gap: 0;
+}
+
+.add-custom-input {
+  border-radius: 8px 0 0 8px !important;
+  border-right: none !important;
+  background: var(--bg) !important;
+}
+
+.add-custom-input:focus {
+  border-color: var(--cyan) !important;
+  border-right: none !important;
+  background: white !important;
+}
+
+.btn-add-custom {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  border: none;
+  padding: 0 18px;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity .15s;
+}
+
+.btn-add-custom:hover { opacity: .85; }
+
+.remove-custom-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255,67,67,.10);
+  border: 1px solid rgba(255,67,67,.25);
+  color: #FF4343;
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all .15s;
+  margin-left: 6px;
+}
+
+.remove-custom-btn:hover {
+  background: rgba(255,67,67,.20);
+}
+
+/* ══════════════════════════════════════════════════
+   SEGUIMIENTO
+══════════════════════════════════════════════════ */
+.seg-progress-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.seg-progress-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.seg-global-bar-wrap {
+  height: 12px;
+  background: var(--bg);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.seg-global-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cyan), #0a8fb0);
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+.seg-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.seg-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.seg-stat-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.seg-pct {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+/* Seguimiento action card */
+.seg-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color .2s;
+}
+
+.seg-card.estado-progreso { border-left: 4px solid var(--cyan); }
+.seg-card.estado-ejecutado { border-left: 4px solid #00A878; }
+.seg-card.estado-pendiente { border-left: 4px solid var(--muted); }
+
+.seg-card-header {
+  background: var(--navy);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seg-card-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: white;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.seg-card-info { flex: 1; }
+
+.seg-card-info h3 {
+  font-size: 13px; font-weight: 700; color: white; line-height: 1.35;
+}
+
+.seg-card-info p {
+  font-size: 11px; color: var(--cyan); font-weight: 600; margin-top: 2px;
+}
+
+.seg-estado-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(255,255,255,.25);
+  color: white;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.seg-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Estado buttons */
+.estado-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.estado-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all .18s;
+  background: var(--bg);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.estado-btn:hover { background: var(--bg2); }
+
+.estado-btn.active-pendiente {
+  background: rgba(97,128,159,.12);
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+.estado-btn.active-progreso {
+  background: rgba(15,186,227,.12);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.estado-btn.active-ejecutado {
+  background: rgba(0,168,120,.12);
+  border-color: #00A878;
+  color: #00A878;
+}
+
+/* Notas field */
+.seg-notas-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.seg-notas-hint {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+/* Plan detail mini inside seg card */
+.seg-plan-detail {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.seg-detail-item {}
+.seg-detail-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--cyan);
+  margin-bottom: 3px;
+}
+
+.seg-detail-value {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+/* Print overrides for seguimiento */
+@media print {
+  #section-seguimiento .seg-card-body,
+  #section-seguimiento .seg-progress-card,
+  #section-seguimiento .seg-card { display: block !important; }
+  #section-seguimiento { display: block !important; }
+  .estado-selector, .btn-row, .no-print { display: none !important; }
+  #seg-print-section { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="logo">pl<span>y</span>nn</div>
+  <span class="header-tag">🚀 Cultura de Innovación</span>
+</header>
+
+<!-- ── STEP BAR ── -->
+<nav class="step-bar" id="step-bar">
+  <div class="step-item active" id="step1">
+    <div class="step-num"><span>1</span></div>
+    ¿Qué es cultura de innovación?
+  </div>
+  <div class="step-item" id="step2">
+    <div class="step-num"><span>2</span></div>
+    Elige tus acciones
+  </div>
+  <div class="step-item" id="step3">
+    <div class="step-num"><span>3</span></div>
+    Construye tu plan
+  </div>
+  <div class="step-item" id="step4">
+    <div class="step-num"><span>4</span></div>
+    Plan listo para imprimir
+  </div>
+  <div class="step-item" id="step5">
+    <div class="step-num"><span>5</span></div>
+    Seguimiento y avances
+  </div>
+</nav>
+
+<div id="app">
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 1 — CONTEXTO
+══════════════════════════════════════════════════ -->
+<div class="section active" id="section-contexto">
+
+  <div class="hero-card">
+    <div class="hero-eyebrow">Sistema de Gestión de la I+D+i · PLYNN</div>
+    <h1>Plan de <span>Cultura de Innovación</span></h1>
+    <p>Una guía práctica para que tu empresa diseñe, ejecute y sostenga una cultura innovadora real — no cosmética. La cultura es el pilar sobre el cual se apoya toda la estrategia de innovación.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">🧠</div>
+      <h3>¿Qué es la cultura de innovación?</h3>
+      <p>Es la <strong>base organizacional</strong> sobre la cual la empresa construye una nueva forma de operar, decidir y evolucionar a través de la innovación.<br><br>
+      No es un programa, ni un evento, ni un taller aislado. Es <strong>cómo se comportan las personas todos los días</strong> frente a los problemas, las ideas, el riesgo y el cambio.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏗️</div>
+      <h3>¿Qué es cultura?</h3>
+      <p>El comportamiento de las personas en un lugar, que depende de lo que ese entorno les proporciona:</p>
+      <ul style="margin-top:8px">
+        <li>Normas y leyes</li>
+        <li>Conocimiento y creencias</li>
+        <li>Costumbres y hábitos</li>
+        <li>Arte y valores compartidos</li>
+      </ul>
+      <p style="margin-top:8px;font-size:12px;color:#FF4343;font-weight:600">⚠️ Si no la diseñas conscientemente, se crea sola... y casi nunca a favor de la innovación.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🎯</div>
+      <h3>Objetivo de la cultura de innovación</h3>
+      <p>Crear un ambiente donde:</p>
+      <ul style="margin-top:8px">
+        <li>Se fomente la creatividad</li>
+        <li>Se permita la experimentación</li>
+        <li>Se incentive el pensamiento crítico</li>
+        <li>Se acepten riesgos calculados</li>
+        <li>Se cuestione el statu quo</li>
+        <li>Se generen soluciones innovadoras</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">⚙️</div>
+      <h3>¿Cómo se logra?</h3>
+      <p>Diseñando y ejecutando <strong>acciones concretas</strong> que construyan:</p>
+      <ul style="margin-top:8px">
+        <li>Valores y actitudes</li>
+        <li>Comportamientos y normas</li>
+        <li>Hábitos y prácticas reales</li>
+        <li>Mentalidad colectiva</li>
+        <li>Creencias compartidas</li>
+        <li>Procesos de innovación</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p>📌 <strong>La cultura de innovación es un proceso continuo, no un evento.</strong> Se debe monitorear, medir y ajustar permanentemente.</p>
+    <p>📌 Esta herramienta te ayuda a definir <strong>3 a 5 acciones estratégicas por año</strong>, aterrizarlas con responsables, fechas e indicadores, y generar tu <strong>Plan Anual de Cultura de Innovación</strong>.</p>
+    <p>📌 Cada año se ejecutan 3–5 acciones. Al siguiente año se eligen nuevas acciones, construyendo así un ADN innovador sostenible.</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="goTo(2)">
+      Comenzar — Elegir acciones →
+    </button>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 2 — SELECCIÓN DE ACCIONES
+══════════════════════════════════════════════════ -->
+<div class="section" id="section-seleccion">
+
+  <p class="sec-title">Elige tus acciones de cultura</p>
+  <p class="sec-subtitle">Selecciona entre <strong>3 y 5 acciones</strong> con las que tu empresa quiera trabajar este año. Escoge las que sean más relevantes para tu momento actual.</p>
+
+  <div class="sel-counter">
+    <span class="sel-counter-text">Acciones seleccionadas: <strong id="sel-count-text">0</strong> de 5 máximo</span>
+    <span class="sel-counter-num" id="sel-count-num">0 / 5</span>
+  </div>
+
+  <!-- Categorías -->
+  <div id="categories-container"></div>
+
+  <div class="warning" id="sel-warning">
+    ⚠️ Debes seleccionar entre 3 y 5 acciones para continuar.
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" onclick="goTo(1)">← Volver</button>
+    <button class="btn btn-primary" onclick="goToPlan()">Aterrizar acciones →</button>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 3 — FORMULARIO DEL PLAN
+══════════════════════════════════════════════════ -->
+<div class="section" id="section-formulario">
+
+  <p class="sec-title">Construye tu plan de acción</p>
+  <p class="sec-subtitle">Para cada acción elegida, define los detalles que la harán real y ejecutable. Sé específico: un plan sin responsable y sin fecha es solo un deseo.</p>
+
+  <div id="forms-container"></div>
+
+  <div class="btn-row">
+    <button class="btn" onclick="goTo(2)">← Volver a selección</button>
+    <button class="btn btn-primary" onclick="generarPlan()">Ver mi plan listo →</button>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 4 — PLAN FINAL IMPRIMIBLE
+══════════════════════════════════════════════════ -->
+<div class="section" id="section-plan">
+
+  <div class="plan-header-card">
+    <div class="plan-logo">pl<span style="color:var(--cyan)">y</span>nn</div>
+    <div class="plan-title">Plan Anual de Cultura de Innovación</div>
+    <div class="plan-subtitle">Sistema de Gestión de la I+D+i</div>
+    <div class="plan-company-name">
+      <span class="plan-company-label">Empresa:</span>
+      <input type="text" id="company-name" placeholder="Escribe el nombre de tu empresa" />
+    </div>
+  </div>
+
+  <div class="plan-summary" id="plan-summary"></div>
+
+  <div id="plan-actions-container"></div>
+
+  <div class="plan-footer-note">
+    <p>Generado con la herramienta de Cultura de Innovación · <span>plynn</span>pymes.com · Innovar nunca fue tan fácil</p>
+  </div>
+
+  <div class="btn-row no-print">
+    <button class="btn" onclick="goTo(3)">← Editar plan</button>
+    <button class="btn btn-navy" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    <button class="btn btn-primary" onclick="irASeguimiento()">📊 Registrar avances →</button>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 5 — SEGUIMIENTO Y AVANCES
+══════════════════════════════════════════════════ -->
+<div class="section" id="section-seguimiento">
+
+  <div class="hero-card" style="padding:24px 28px">
+    <div class="hero-eyebrow">Seguimiento del plan · PLYNN</div>
+    <h1 style="font-size:22px">Avances de tu <span>Plan de Cultura</span></h1>
+    <p>Actualiza el estado de cada acción y deja notas de lo que se ha logrado. Puedes imprimir este reporte en cualquier momento para evidenciar el progreso.</p>
+  </div>
+
+  <!-- Barra de progreso general -->
+  <div class="seg-progress-card" id="seg-progress-card"></div>
+
+  <!-- Tarjetas de seguimiento -->
+  <div id="seg-actions-container"></div>
+
+  <!-- Resumen imprimible -->
+  <div id="seg-print-section" style="display:none">
+    <div class="plan-header-card" style="margin-top:24px">
+      <div class="plan-logo">pl<span style="color:var(--cyan)">y</span>nn</div>
+      <div class="plan-title">Reporte de Seguimiento · Cultura de Innovación</div>
+      <div class="plan-subtitle" id="seg-print-fecha"></div>
+      <div class="plan-company-name">
+        <span class="plan-company-label">Empresa:</span>
+        <input type="text" id="company-name-seg" placeholder="Escribe el nombre de tu empresa" />
+      </div>
+    </div>
+    <div id="seg-print-cards"></div>
+    <div class="plan-footer-note">
+      <p>Reporte generado con la herramienta de Cultura de Innovación · <span>plynn</span>pymes.com · Innovar nunca fue tan fácil</p>
+    </div>
+  </div>
+
+  <div class="btn-row no-print">
+    <button class="btn" onclick="goTo(4)">← Volver al plan</button>
+    <button class="btn btn-navy" onclick="imprimirSeguimiento()">🖨️ Imprimir reporte de avances</button>
+  </div>
+
+</div>
+
+</div><!-- #app -->
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const CATEGORIES = [
+  {
+    id: 'identidad',
+    name: 'Identidad y Comunicación',
+    color: '#0FBAE3',
+    actions: [
+      'Crear una imagen para la innovación (logo, eslogan, mascota, etc.)',
+      'Crear boletines internos con la nueva marca de innovación',
+      'Crear publicaciones para redes con la imagen de innovación',
+      'Realizar cambios en la página web para incluir la innovación',
+      'Realizar eventos de lanzamiento de innovaciones',
+    ]
+  },
+  {
+    id: 'gobernanza',
+    name: 'Gobernanza y Estructura',
+    color: '#1A3365',
+    actions: [
+      'Publicar la estrategia de innovación',
+      'Presentar el Comité de innovación y al líder de innovación',
+      'Destinar un presupuesto anual para I+D+i',
+      'Flexibilizar y reducir burocracias internas',
+      'Medir si más del 15% de los empleados trabaja en innovación',
+    ]
+  },
+  {
+    id: 'personas',
+    name: 'Personas y Participación',
+    color: '#00A878',
+    actions: [
+      'Capacitar al personal en el SGi de la empresa',
+      'Evaluar el conocimiento en innovación de los empleados',
+      'Crear equipos de innovación con nombres propios',
+      'Hacer partícipes a los colaboradores en proyectos de I+D+i',
+      'Crear la "hora de la innovación"',
+      'Permitir trabajar en PMV, validar y aceptar el fracaso',
+    ]
+  },
+  {
+    id: 'ideas',
+    name: 'Ideas, Retos y Experimentación',
+    color: '#FFBB00',
+    actions: [
+      'Poner carteleras de búsqueda de retos internos',
+      'Publicar retos de innovación abierta y lanzar el primero',
+      'Motivar ideas para retos de innovación cerrada',
+      'Diseñar estrategias de difusión de retos',
+      'Usar el chat corporativo para rondas de ideación',
+      'Desarrollar talleres de ideación y creatividad',
+      'Crear espacios y materiales para experimentar y hacer PMV',
+    ]
+  },
+  {
+    id: 'reconocimiento',
+    name: 'Reconocimiento y Endomarketing',
+    color: '#FF4343',
+    actions: [
+      'Crear una estrategia de incentivos para ideas innovadoras',
+      'Hacer público el valor de las ideas de los empleados',
+      'Realizar la semana de la innovación',
+      'Reconocer y premiar a los empleados más innovadores',
+      'Trabajar el sentido de pertenencia y orgullo organizacional',
+    ]
+  },
+  {
+    id: 'mentalidad',
+    name: 'Mentalidad y Liderazgo',
+    color: '#7B4FD4',
+    actions: [
+      'Mantener una mentalidad abierta',
+      'Fomentar la colaboración interfuncional',
+      'Trabajar la tolerancia al riesgo',
+      'Trabajar la adaptabilidad al cambio',
+      'Impulsar el aprendizaje continuo',
+      'Liderar dando apoyo, autonomía y seguridad psicológica',
+      'Focalizar la innovación en el cliente',
+      'Enfocar la innovación a largo plazo',
+    ]
+  },
+];
+
+// STATE
+const selected = new Set(); // "catId::actionIndex"
+
+// ── BUILD CATEGORIES ──────────────────────────────────────────────────────────
+
+function buildCategories() {
+  const container = document.getElementById('categories-container');
+  container.innerHTML = '';
+
+  CATEGORIES.forEach(cat => {
+    const block = document.createElement('div');
+    block.className = 'cat-block';
+    block.id = `cat-block-${cat.id}`;
+
+    const allActions = [...cat.actions, ...(cat.custom || [])];
+    const selInCat = allActions.filter((_, i) => selected.has(`${cat.id}::${i}`)).length;
+
+    block.innerHTML = `
+      <div class="cat-header">
+        <span class="cat-dot" style="background:${cat.color}"></span>
+        <h3>${cat.name}</h3>
+        <span class="cat-count" id="count-${cat.id}">${selInCat > 0 ? selInCat + ' sel.' : allActions.length + ' acciones'}</span>
+      </div>
+      <div class="actions-list" id="list-${cat.id}">
+        ${allActions.map((action, i) => {
+          const key = `${cat.id}::${i}`;
+          const isSel = selected.has(key);
+          const isCustom = i >= cat.actions.length;
+          return `
+            <div class="action-item${isSel ? ' selected' : ''}" onclick="toggleAction('${cat.id}', ${i}, this)" data-key="${key}">
+              <div class="action-checkbox">${isSel ? '✓' : ''}</div>
+              <div class="action-label">${action}${isCustom ? ' <span style="font-size:10px;color:var(--cyan);font-weight:700;margin-left:4px">· Personalizada</span>' : ''}</div>
+              ${isCustom ? `<button class="remove-custom-btn" onclick="removeCustomAction(event,'${cat.id}',${i})">✕</button>` : ''}
+            </div>`;
+        }).join('')}
+      </div>
+      <div class="add-custom-row" id="add-row-${cat.id}">
+        <input class="form-input add-custom-input" type="text" id="custom-input-${cat.id}"
+          placeholder="Escribe tu acción personalizada..."
+          onkeydown="if(event.key==='Enter')addCustomAction('${cat.id}')"
+          style="flex:1;border-radius:8px 0 0 8px;border-right:none;">
+        <button class="btn-add-custom" onclick="addCustomAction('${cat.id}')" style="background:${cat.color}">+ Agregar</button>
+      </div>`;
+
+    container.appendChild(block);
+  });
+}
+
+function toggleAction(catId, idx, el) {
+  const key = `${catId}::${idx}`;
+  if (selected.has(key)) {
+    selected.delete(key);
+    el.classList.remove('selected');
+    el.querySelector('.action-checkbox').textContent = '';
+  } else {
+    if (selected.size >= 5) {
+      document.getElementById('sel-warning').textContent = '⚠️ Máximo 5 acciones. Deselecciona una antes de elegir otra.';
+      document.getElementById('sel-warning').classList.add('visible');
+      return;
+    }
+    selected.add(key);
+    el.classList.add('selected');
+    el.querySelector('.action-checkbox').textContent = '✓';
+  }
+  document.getElementById('sel-warning').classList.remove('visible');
+  updateCounter();
+  updateCatCount(catId);
+}
+
+function addCustomAction(catId) {
+  const input = document.getElementById(`custom-input-${catId}`);
+  const text = input.value.trim();
+  if (!text) return;
+
+  const cat = CATEGORIES.find(c => c.id === catId);
+  if (!cat.custom) cat.custom = [];
+  cat.custom.push(text);
+  input.value = '';
+
+  // Re-render just this category block
+  rebuildCatBlock(catId);
+  updateCounter();
+}
+
+function removeCustomAction(event, catId, idx) {
+  event.stopPropagation();
+  const cat = CATEGORIES.find(c => c.id === catId);
+  const customStart = cat.actions.length;
+  const customIdx = idx - customStart;
+  if (customIdx < 0 || !cat.custom) return;
+
+  // Deselect if selected
+  const key = `${catId}::${idx}`;
+  selected.delete(key);
+
+  // Remove from custom array
+  cat.custom.splice(customIdx, 1);
+
+  // Re-index selected keys for this category that were after removed item
+  const toMove = [];
+  selected.forEach(k => {
+    const [kCat, kIdx] = k.split('::');
+    if (kCat === catId && +kIdx > idx) toMove.push([k, kCat, +kIdx]);
+  });
+  toMove.forEach(([k, kCat, kIdx]) => {
+    selected.delete(k);
+    selected.add(`${kCat}::${kIdx - 1}`);
+  });
+
+  rebuildCatBlock(catId);
+  updateCounter();
+}
+
+function rebuildCatBlock(catId) {
+  const cat = CATEGORIES.find(c => c.id === catId);
+  const allActions = [...cat.actions, ...(cat.custom || [])];
+  const selInCat = allActions.filter((_, i) => selected.has(`${cat.id}::${i}`)).length;
+
+  const list = document.getElementById(`list-${catId}`);
+  if (list) {
+    list.innerHTML = allActions.map((action, i) => {
+      const key = `${cat.id}::${i}`;
+      const isSel = selected.has(key);
+      const isCustom = i >= cat.actions.length;
+      return `
+        <div class="action-item${isSel ? ' selected' : ''}" onclick="toggleAction('${cat.id}', ${i}, this)" data-key="${key}">
+          <div class="action-checkbox">${isSel ? '✓' : ''}</div>
+          <div class="action-label">${action}${isCustom ? ' <span style="font-size:10px;color:var(--cyan);font-weight:700;margin-left:4px">· Personalizada</span>' : ''}</div>
+          ${isCustom ? `<button class="remove-custom-btn" onclick="removeCustomAction(event,'${cat.id}',${i})">✕</button>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  const countEl = document.getElementById(`count-${catId}`);
+  if (countEl) countEl.textContent = selInCat > 0 ? `${selInCat} sel.` : `${allActions.length} acciones`;
+}
+
+function updateCounter() {
+  const n = selected.size;
+  document.getElementById('sel-count-text').textContent = n;
+  document.getElementById('sel-count-num').textContent = `${n} / 5`;
+}
+
+function updateCatCount(catId) {
+  const cat = CATEGORIES.find(c => c.id === catId);
+  const allActions = [...cat.actions, ...(cat.custom || [])];
+  const n = allActions.filter((_, i) => selected.has(`${catId}::${i}`)).length;
+  const el = document.getElementById(`count-${catId}`);
+  if (el) el.textContent = n > 0 ? `${n} sel.` : `${allActions.length} acciones`;
+}
+
+// ── BUILD FORMS ───────────────────────────────────────────────────────────────
+
+function buildForms() {
+  const container = document.getElementById('forms-container');
+  container.innerHTML = '';
+  const items = getSelectedItems();
+
+  items.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'action-form-card';
+    card.innerHTML = `
+      <div class="action-form-header">
+        <div class="action-form-num">${idx + 1}</div>
+        <div>
+          <div class="action-form-title">${item.action}</div>
+          <div class="action-form-cat">${item.catName}</div>
+        </div>
+      </div>
+      <div class="form-body">
+        <div class="form-group">
+          <label class="form-label">📊 Indicadores de éxito (KPIs)</label>
+          <div class="form-hint">¿Cómo sabrás que esta acción funcionó? Define métricas concretas y medibles.</div>
+          <textarea class="form-textarea" id="kpi-${idx}" placeholder="Ej: 80% de empleados conoce la estrategia de innovación / 3 ideas por empleado al mes..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">⚡ Actividades concretas</label>
+          <div class="form-hint">¿Qué acciones específicas hay que ejecutar para lograrlo?</div>
+          <textarea class="form-textarea" id="actividades-${idx}" placeholder="Ej: 1. Diseñar el boletín mensual / 2. Definir canales de comunicación / 3. Lanzar primera edición..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">👤 Responsable</label>
+            <div class="form-hint">¿Quién lidera esta acción?</div>
+            <input class="form-input" type="text" id="responsable-${idx}" placeholder="Nombre / cargo">
+          </div>
+          <div class="form-group">
+            <label class="form-label">📅 Fecha límite</label>
+            <div class="form-hint">¿Cuándo debe estar lista?</div>
+            <input class="form-input" type="text" id="fecha-${idx}" placeholder="Ej: Junio 2025 / Q2 2025">
+          </div>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+// ── SEGUIMIENTO STATE ─────────────────────────────────────────────────────────
+// planData stores the full plan after generarPlan()
+let planData = [];
+// seguimiento state per action index
+const segEstado  = {}; // idx -> 'pendiente'|'progreso'|'ejecutado'
+const segNotas   = {}; // idx -> string
+const segFecha   = {}; // idx -> string (fecha de seguimiento)
+
+// ── GENERATE PLAN ─────────────────────────────────────────────────────────────
+
+function generarPlan() {
+  const items = getSelectedItems();
+  const container = document.getElementById('plan-actions-container');
+  container.innerHTML = '';
+
+  // Summary
+  document.getElementById('plan-summary').innerHTML = `
+    <div class="plan-summary-item">
+      <div class="plan-summary-num">${items.length}</div>
+      <div class="plan-summary-lbl">Acciones del año</div>
+    </div>
+    <div class="plan-summary-item">
+      <div class="plan-summary-num">${new Date().getFullYear()}</div>
+      <div class="plan-summary-lbl">Año del plan</div>
+    </div>
+    <div class="plan-summary-item">
+      <div class="plan-summary-num">${[...new Set(items.map(i => i.catId))].length}</div>
+      <div class="plan-summary-lbl">Dimensiones cubiertas</div>
+    </div>
+  `;
+
+  items.forEach((item, idx) => {
+    const kpi          = document.getElementById(`kpi-${idx}`)?.value || '—';
+    const actividades  = document.getElementById(`actividades-${idx}`)?.value || '—';
+    const responsable  = document.getElementById(`responsable-${idx}`)?.value || '—';
+    const fecha        = document.getElementById(`fecha-${idx}`)?.value || '—';
+
+    const card = document.createElement('div');
+    card.className = 'plan-action';
+    card.innerHTML = `
+      <div class="plan-action-header">
+        <div class="plan-action-num">${idx + 1}</div>
+        <div class="plan-action-info">
+          <h3>${item.action}</h3>
+          <p>${item.catName}</p>
+        </div>
+      </div>
+      <div class="plan-action-body">
+        <div class="plan-field">
+          <div class="plan-field-label">📊 Indicadores de éxito (KPIs)</div>
+          <div class="plan-field-value">${kpi}</div>
+        </div>
+        <div class="plan-field">
+          <div class="plan-field-label">👤 Responsable</div>
+          <div class="plan-field-value">${responsable}</div>
+        </div>
+        <div class="plan-field full">
+          <div class="plan-field-label">⚡ Actividades concretas</div>
+          <div class="plan-field-value">${actividades}</div>
+        </div>
+        <div class="plan-field full" style="border-bottom:none">
+          <div class="plan-field-label">📅 Fecha límite</div>
+          <div class="plan-field-value">${fecha}</div>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  goTo(4);
+}
+
+function generarPlan() {
+  const items = getSelectedItems();
+  const container = document.getElementById('plan-actions-container');
+  container.innerHTML = '';
+
+  // Store plan data for seguimiento
+  planData = items.map((item, idx) => ({
+    ...item,
+    kpi:         document.getElementById(`kpi-${idx}`)?.value || '—',
+    actividades: document.getElementById(`actividades-${idx}`)?.value || '—',
+    responsable: document.getElementById(`responsable-${idx}`)?.value || '—',
+    fecha:       document.getElementById(`fecha-${idx}`)?.value || '—',
+  }));
+
+  // Init seguimiento state
+  planData.forEach((_, idx) => {
+    if (!segEstado[idx]) segEstado[idx] = 'pendiente';
+    if (!segNotas[idx])  segNotas[idx]  = '';
+    if (!segFecha[idx])  segFecha[idx]  = '';
+  });
+
+  // Summary
+  document.getElementById('plan-summary').innerHTML = `
+    <div class="plan-summary-item">
+      <div class="plan-summary-num">${items.length}</div>
+      <div class="plan-summary-lbl">Acciones del año</div>
+    </div>
+    <div class="plan-summary-item">
+      <div class="plan-summary-num">${new Date().getFullYear()}</div>
+      <div class="plan-summary-lbl">Año del plan</div>
+    </div>
+    <div class="plan-summary-item">
+      <div class="plan-summary-num">${[...new Set(items.map(i => i.catId))].length}</div>
+      <div class="plan-summary-lbl">Dimensiones cubiertas</div>
+    </div>
+  `;
+
+  planData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'plan-action';
+    card.innerHTML = `
+      <div class="plan-action-header">
+        <div class="plan-action-num">${idx + 1}</div>
+        <div class="plan-action-info">
+          <h3>${item.action}</h3>
+          <p>${item.catName}</p>
+        </div>
+      </div>
+      <div class="plan-action-body">
+        <div class="plan-field">
+          <div class="plan-field-label">📊 Indicadores de éxito (KPIs)</div>
+          <div class="plan-field-value">${item.kpi}</div>
+        </div>
+        <div class="plan-field">
+          <div class="plan-field-label">👤 Responsable</div>
+          <div class="plan-field-value">${item.responsable}</div>
+        </div>
+        <div class="plan-field full">
+          <div class="plan-field-label">⚡ Actividades concretas</div>
+          <div class="plan-field-value">${item.actividades}</div>
+        </div>
+        <div class="plan-field full" style="border-bottom:none">
+          <div class="plan-field-label">📅 Fecha límite</div>
+          <div class="plan-field-value">${item.fecha}</div>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  goTo(4);
+}
+
+// ── SEGUIMIENTO ───────────────────────────────────────────────────────────────
+
+function irASeguimiento() {
+  buildSeguimiento();
+  goTo(5);
+}
+
+function buildSeguimiento() {
+  // Progress card
+  renderSegProgress();
+
+  // Action cards
+  const container = document.getElementById('seg-actions-container');
+  container.innerHTML = '';
+
+  planData.forEach((item, idx) => {
+    const estado = segEstado[idx] || 'pendiente';
+    const card = document.createElement('div');
+    card.className = `seg-card estado-${estado}`;
+    card.id = `seg-card-${idx}`;
+
+    const estadoLabel = { pendiente: '⏳ Pendiente', progreso: '🔵 En progreso', ejecutado: '✅ Ejecutado' };
+    const estadoBadgeBg = { pendiente: 'rgba(97,128,159,.35)', progreso: 'rgba(15,186,227,.4)', ejecutado: 'rgba(0,168,120,.4)' };
+
+    card.innerHTML = `
+      <div class="seg-card-header">
+        <div class="seg-card-num">${idx + 1}</div>
+        <div class="seg-card-info">
+          <h3>${item.action}</h3>
+          <p>${item.catName}</p>
+        </div>
+        <span class="seg-estado-badge" id="badge-${idx}" style="background:${estadoBadgeBg[estado]}">${estadoLabel[estado]}</span>
+      </div>
+      <div class="seg-card-body">
+
+        <!-- Selector de estado -->
+        <div>
+          <div class="seg-notas-label">Estado actual</div>
+          <div class="estado-selector">
+            <button class="estado-btn${estado==='pendiente'?' active-pendiente':''}" onclick="setEstado(${idx},'pendiente',this)">⏳ Pendiente</button>
+            <button class="estado-btn${estado==='progreso'?' active-progreso':''}" onclick="setEstado(${idx},'progreso',this)">🔵 En progreso</button>
+            <button class="estado-btn${estado==='ejecutado'?' active-ejecutado':''}" onclick="setEstado(${idx},'ejecutado',this)">✅ Ejecutado</button>
+          </div>
+        </div>
+
+        <!-- Fecha de seguimiento -->
+        <div class="form-row" style="gap:12px">
+          <div class="form-group">
+            <div class="seg-notas-label">📆 Fecha de seguimiento</div>
+            <div class="seg-notas-hint">¿Cuándo estás registrando este avance?</div>
+            <input class="form-input" type="date" id="fecha-seg-${idx}"
+              value="${segFecha[idx] || ''}"
+              onchange="saveFechaSeg(${idx})">
+          </div>
+          <div class="form-group" style="flex:0;min-width:160px">
+            <div class="seg-notas-label" style="opacity:0">.</div>
+            <div class="seg-notas-hint" style="opacity:0">.</div>
+            <button class="btn" style="width:100%;border-radius:8px;font-size:12px;padding:10px 12px;border-color:var(--cyan);color:var(--cyan)" onclick="setHoy(${idx})">📅 Marcar hoy</button>
+          </div>
+        </div>
+
+        <!-- Notas de avance -->
+        <div>
+          <div class="seg-notas-label">📝 Notas de avance</div>
+          <div class="seg-notas-hint">¿Qué se ha logrado? ¿Qué está pendiente? ¿Algún aprendizaje?</div>
+          <textarea class="form-textarea" id="notas-${idx}" placeholder="Escribe aquí los avances, evidencias o comentarios de esta acción..." onchange="saveNota(${idx})">${segNotas[idx] || ''}</textarea>
+        </div>
+
+        <!-- Detalle del plan -->
+        <div class="seg-plan-detail">
+          <div class="seg-detail-item">
+            <div class="seg-detail-label">👤 Responsable</div>
+            <div class="seg-detail-value">${item.responsable}</div>
+          </div>
+          <div class="seg-detail-item">
+            <div class="seg-detail-label">📅 Fecha límite</div>
+            <div class="seg-detail-value">${item.fecha}</div>
+          </div>
+          <div class="seg-detail-item" style="grid-column:1/-1">
+            <div class="seg-detail-label">📊 KPIs</div>
+            <div class="seg-detail-value">${item.kpi}</div>
+          </div>
+        </div>
+
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function setEstado(idx, nuevoEstado, btn) {
+  segEstado[idx] = nuevoEstado;
+
+  // Update card class
+  const card = document.getElementById(`seg-card-${idx}`);
+  card.className = `seg-card estado-${nuevoEstado}`;
+
+  // Update badge
+  const estadoLabel = { pendiente: '⏳ Pendiente', progreso: '🔵 En progreso', ejecutado: '✅ Ejecutado' };
+  const estadoBadgeBg = { pendiente: 'rgba(97,128,159,.35)', progreso: 'rgba(15,186,227,.4)', ejecutado: 'rgba(0,168,120,.4)' };
+  const badge = document.getElementById(`badge-${idx}`);
+  badge.textContent = estadoLabel[nuevoEstado];
+  badge.style.background = estadoBadgeBg[nuevoEstado];
+
+  // Update buttons
+  const btns = btn.parentElement.querySelectorAll('.estado-btn');
+  btns.forEach(b => b.className = 'estado-btn');
+  btn.classList.add(`active-${nuevoEstado}`);
+
+  renderSegProgress();
+}
+
+function saveNota(idx) {
+  segNotas[idx] = document.getElementById(`notas-${idx}`)?.value || '';
+}
+
+function saveFechaSeg(idx) {
+  segFecha[idx] = document.getElementById(`fecha-seg-${idx}`)?.value || '';
+}
+
+function setHoy(idx) {
+  const hoy = new Date().toISOString().split('T')[0];
+  segFecha[idx] = hoy;
+  const input = document.getElementById(`fecha-seg-${idx}`);
+  if (input) input.value = hoy;
+}
+
+function formatFecha(val) {
+  if (!val) return '—';
+  const [y, m, d] = val.split('-');
+  const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  return `${d} ${meses[+m-1]} ${y}`;
+}
+
+function renderSegProgress() {
+  const total     = planData.length;
+  const ejecutado = Object.values(segEstado).filter(e => e === 'ejecutado').length;
+  const progreso  = Object.values(segEstado).filter(e => e === 'progreso').length;
+  const pendiente = total - ejecutado - progreso;
+  const pct       = total ? Math.round((ejecutado / total) * 100) : 0;
+
+  document.getElementById('seg-progress-card').innerHTML = `
+    <div class="seg-progress-title">Progreso general del plan</div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
+      <div style="flex:1">
+        <div class="seg-global-bar-wrap">
+          <div class="seg-global-bar-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <div class="seg-pct">${pct}%</div>
+    </div>
+    <div class="seg-stats">
+      <div class="seg-stat"><span class="seg-stat-dot" style="background:#00A878"></span>Ejecutadas: ${ejecutado}</div>
+      <div class="seg-stat"><span class="seg-stat-dot" style="background:var(--cyan)"></span>En progreso: ${progreso}</div>
+      <div class="seg-stat"><span class="seg-stat-dot" style="background:var(--muted)"></span>Pendientes: ${pendiente}</div>
+      <div class="seg-stat"><span class="seg-stat-dot" style="background:var(--navy)"></span>Total acciones: ${total}</div>
+    </div>`;
+}
+
+function imprimirSeguimiento() {
+  // Save all notas and fechas before printing
+  planData.forEach((_, idx) => {
+    const notasEl = document.getElementById(`notas-${idx}`);
+    if (notasEl) segNotas[idx] = notasEl.value;
+    const fechaEl = document.getElementById(`fecha-seg-${idx}`);
+    if (fechaEl) segFecha[idx] = fechaEl.value;
+  });
+
+  // Build print section
+  const estadoLabel = { pendiente: '⏳ Pendiente', progreso: '🔵 En progreso', ejecutado: '✅ Ejecutado' };
+  const estadoColor = { pendiente: '#61809F', progreso: '#0FBAE3', ejecutado: '#00A878' };
+
+  const total     = planData.length;
+  const ejecutado = Object.values(segEstado).filter(e => e === 'ejecutado').length;
+  const progreso  = Object.values(segEstado).filter(e => e === 'progreso').length;
+  const pct       = total ? Math.round((ejecutado / total) * 100) : 0;
+
+  document.getElementById('seg-print-fecha').textContent =
+    `Reporte generado el ${new Date().toLocaleDateString('es-CO', { day:'2-digit', month:'long', year:'numeric' })} · Progreso: ${pct}% completado`;
+
+  const printCards = document.getElementById('seg-print-cards');
+  printCards.innerHTML = `
+    <div class="plan-summary" style="margin-bottom:20px">
+      <div class="plan-summary-item"><div class="plan-summary-num">${total}</div><div class="plan-summary-lbl">Total acciones</div></div>
+      <div class="plan-summary-item"><div class="plan-summary-num" style="color:#00A878">${ejecutado}</div><div class="plan-summary-lbl">Ejecutadas</div></div>
+      <div class="plan-summary-item"><div class="plan-summary-num" style="color:var(--cyan)">${progreso}</div><div class="plan-summary-lbl">En progreso</div></div>
+      <div class="plan-summary-item"><div class="plan-summary-num" style="color:var(--navy)">${pct}%</div><div class="plan-summary-lbl">Completado</div></div>
+    </div>
+    ${planData.map((item, idx) => `
+      <div class="plan-action" style="border-left:4px solid ${estadoColor[segEstado[idx]||'pendiente']}">
+        <div class="plan-action-header">
+          <div class="plan-action-num">${idx+1}</div>
+          <div class="plan-action-info" style="flex:1">
+            <h3>${item.action}</h3>
+            <p>${item.catName}</p>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:${estadoColor[segEstado[idx]||'pendiente']};background:rgba(255,255,255,.15);padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.3)">${estadoLabel[segEstado[idx]||'pendiente']}</span>
+        </div>
+        <div class="plan-action-body">
+          <div class="plan-field"><div class="plan-field-label">👤 Responsable</div><div class="plan-field-value">${item.responsable}</div></div>
+          <div class="plan-field"><div class="plan-field-label">📅 Fecha límite</div><div class="plan-field-value">${item.fecha}</div></div>
+          <div class="plan-field full"><div class="plan-field-label">📊 KPIs</div><div class="plan-field-value">${item.kpi}</div></div>
+          <div class="plan-field"><div class="plan-field-label">📆 Fecha de seguimiento</div><div class="plan-field-value">${formatFecha(segFecha[idx])}</div></div>
+          <div class="plan-field" style="border-bottom:none"><div class="plan-field-label">📅 Fecha límite</div><div class="plan-field-value">${item.fecha}</div></div>
+          <div class="plan-field full" style="border-bottom:none"><div class="plan-field-label">📝 Notas de avance</div><div class="plan-field-value">${segNotas[idx] || '—'}</div></div>
+        </div>
+      </div>`).join('')}`;
+
+  document.getElementById('seg-print-section').style.display = 'block';
+  setTimeout(() => window.print(), 200);
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+
+function getSelectedItems() {
+  return [...selected].map(key => {
+    const [catId, idxStr] = key.split('::');
+    const cat = CATEGORIES.find(c => c.id === catId);
+    const allActions = [...cat.actions, ...(cat.custom || [])];
+    return { catId, catName: cat.name, catColor: cat.color, action: allActions[+idxStr] };
+  });
+}
+
+function goToPlan() {
+  if (selected.size < 3 || selected.size > 5) {
+    const w = document.getElementById('sel-warning');
+    w.textContent = '⚠️ Debes seleccionar entre 3 y 5 acciones para continuar.';
+    w.classList.add('visible');
+    return;
+  }
+  buildForms();
+  goTo(3);
+}
+
+function goTo(n) {
+  const sections = ['section-contexto','section-seleccion','section-formulario','section-plan','section-seguimiento'];
+  sections.forEach((id, i) => {
+    document.getElementById(id).classList.toggle('active', i+1 === n);
+  });
+  const steps = ['step1','step2','step3','step4','step5'];
+  steps.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('active','done');
+    if (i+1 === n) el.classList.add('active');
+    else if (i+1 < n) el.classList.add('done');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+buildCategories();
+</script>
+</body>
+</html>
